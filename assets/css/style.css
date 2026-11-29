@@ -1376,3 +1376,49 @@ p {
     text-align: center;
   }
 }
+
+/* ============================================================
+   PARALLAX SCROLLING (assets/js/parallax.js)
+   Only applies once the script has started (html.has-parallax),
+   so without JavaScript or with reduced motion nothing changes.
+============================================================ */
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Keep moving hero layers inside the rounded panel */
+.has-parallax .hero__panel {
+  overflow: clip;
+}
+
+/* Extra image height so the photo can drift without exposing a gap */
+.has-parallax .hero__frame img {
+  height: 112%;
+}
+
+.has-parallax .hero__frame img,
+.has-parallax .hero__frame,
+.has-parallax .hero__copy,
+.has-parallax .hero__card,
+.has-parallax .project-card__media img {
+  will-change: transform;
+}
