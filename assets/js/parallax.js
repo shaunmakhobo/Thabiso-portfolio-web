@@ -84,10 +84,11 @@
   /* ----------------------------------------------------------------
      Hero: layered parallax.
      As the hero scrolls out of view, each layer moves at a different
-     rate, so the photo, the floating card and the copy separate in
-     depth (same timeline pattern as the original component).
+     rate: the circle lags furthest behind, the portrait and the text
+     columns follow, and the floating card rises ahead of them (same
+     timeline pattern as the original component).
   ---------------------------------------------------------------- */
-  var hero = document.querySelector(".hero__panel");
+  var hero = document.querySelector(".hero");
 
   if (hero) {
     var heroTimeline = gsap.timeline({
@@ -100,11 +101,21 @@
     });
 
     var heroLayers = [
-      { selector: ".hero__frame img", yPercent: -10 },
-      { selector: ".hero__frame", yPercent: 10 },
-      { selector: ".hero__copy", yPercent: 14 },
+      { selector: ".hero__sun", yPercent: 28 },
+      { selector: ".hero__photo", yPercent: 12 },
+      { selector: ".hero__photo img", yPercent: -10 },
+      { selector: ".hero__copy", yPercent: 18, wideOnly: true },
+      { selector: ".hero__headline", yPercent: 8, wideOnly: true },
       { selector: ".hero__card", yPercent: -45 }
     ];
+
+    /* On phones the hero is one stacked column, so moving the text
+       would push it into the stats row; keep it to the visual layers. */
+    var isNarrow = window.matchMedia("(max-width: 720px)").matches;
+
+    heroLayers = heroLayers.filter(function (layer) {
+      return !(isNarrow && layer.wideOnly);
+    });
 
     heroLayers.forEach(function (layer, index) {
       var elements = hero.querySelectorAll(layer.selector);
