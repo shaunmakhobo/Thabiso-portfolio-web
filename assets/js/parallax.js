@@ -103,7 +103,6 @@
     var heroLayers = [
       { selector: ".hero__sun", yPercent: 28 },
       { selector: ".hero__photo", yPercent: 12 },
-      { selector: ".hero__photo img", yPercent: -10 },
       { selector: ".hero__copy", yPercent: 18, wideOnly: true },
       { selector: ".hero__headline", yPercent: 8, wideOnly: true },
       { selector: ".hero__card", yPercent: -45 }
